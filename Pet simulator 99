@@ -1,0 +1,63 @@
+-- Pet Simulator 99 Script v2
+-- Features: Auto Farm, Auto Hatch, Auto Rebirth, Huge Hunter, Gems Spawner
+
+getgenv().AutoFarm = true
+getgenv().AutoHatch = true  
+getgenv().AutoRebirth = true
+getgenv().HugeHunter = true
+getgenv().GemsSpawner = true
+getgenv().SelectedEgg = "Royal Egg" -- change to egg you want
+
+-- Auto Farm Coins/Diamonds
+spawn(function()
+    while getgenv().AutoFarm and task.wait(0.1) do
+        for i,v in pairs(game:GetService("Workspace")["__MAP"].Coins:GetChildren()) do
+            if v:IsA("Model") and v:FindFirstChild("Coin") then
+                game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.Coin.CFrame
+                task.wait(0.1)
+            end
+        end
+    end
+end)
+
+-- Auto Hatch Eggs
+spawn(function()
+    while getgenv().AutoHatch and task.wait(0.5) do
+        game:GetService("ReplicatedStorage").Network.Eggs_RequestPurchase:InvokeServer(getgenv().SelectedEgg, 1)
+    end
+end)
+
+-- Auto Rebirth
+spawn(function()
+    while getgenv().AutoRebirth and task.wait(5) do
+        game:GetService("ReplicatedStorage").Network["Rebirth: Request"]:InvokeServer()
+    end
+end)
+
+-- Huge Hunter - TPs to huge pets when they spawn
+spawn(function()
+    while getgenv().HugeHunter and task.wait(1) do
+        for i,v in pairs(game:GetService("Workspace")["__THINGS"].Pets:GetChildren()) do
+            if v:IsA("Model") and string.find(v.Name, "Huge") then
+                game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.PrimaryPart.CFrame + Vector3.new(0,5,0)
+                print("Found Huge: " .. v.Name)
+                task.wait(2)
+            end
+        end
+    end
+end)
+
+-- Gems Spawner - Farms gem breakables
+spawn(function()
+    while getgenv().GemsSpawner and task.wait(0.2) do
+        for i,v in pairs(game:GetService("Workspace")["__MAP"].Breakables:GetChildren()) do
+            if v:IsA("Model") and string.find(v.Name, "Gem") or string.find(v.Name, "Chest") then
+                game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.PrimaryPart.CFrame
+                task.wait(0.3)
+            end
+        end
+    end
+end)
+
+print("PS99 Script Loaded: Farm, Hatch, Rebirth, Huge Hunter, Gems Spawner ON")
+print("Toggle any feature: getgenv().HugeHunter = false")
